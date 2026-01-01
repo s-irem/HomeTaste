@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- ELEMANLARI SEÇ --- */
     const musteriButon = document.getElementById('customer-select');
     const saticiButon = document.getElementById('seller-select');
     const musteriFormBolumu = document.getElementById('customer-form');
@@ -9,11 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const saticiKayitFormu = document.getElementById('seller-register-form');
     const basariEkranı = document.getElementById('success-modal');
 
-    /* --- GLOBAL SÜRÜKLE BIRAK ENGELLEME --- */
+
     window.addEventListener("dragover", e => e.preventDefault(), false);
     window.addEventListener("drop", e => e.preventDefault(), false);
 
-    /* --- SÜRÜKLE BIRAK GÖRSEL AYARLARI --- */
+
     function dosyaAlaniniYönet(kutuId, inputId, metinId) {
         const kutu = document.getElementById(kutuId);
         const input = document.getElementById(inputId);
@@ -25,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             kutu.addEventListener(olay, (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                if (olay === 'dragover') {
+                if (olay == 'dragover') {
                     kutu.classList.add('border-primary-orange', 'bg-orange-50');
                 } else {
                     kutu.classList.remove('border-primary-orange', 'bg-orange-50');
@@ -45,9 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
     dosyaAlaniniYönet('profilKutusu', 'profil_input', 'profil_metin');
     dosyaAlaniniYönet('sertifikaKutusu', 'sertifika_input', 'sertifika_metin');
 
-    /* --- ROL DEĞİŞTİRME --- */
     function rolüDegistir(tip) {
-        if (tip === 'customer') {
+        if (tip == 'customer') {
             musteriFormBolumu.classList.add('active');
             saticiFormBolumu.classList.remove('active');
             musteriButon.classList.add('border-primary-orange', 'ring-4', 'ring-orange-100');
@@ -63,16 +61,16 @@ document.addEventListener('DOMContentLoaded', () => {
     musteriButon.addEventListener('click', () => rolüDegistir('customer'));
     saticiButon.addEventListener('click', () => rolüDegistir('seller'));
 
-    /* --- FORM GÖNDERİMİ --- */
+    
     async function formuGonder(e, tip) {
         e.preventDefault();
         const form = e.target;
         const submitBtn = form.querySelector('.submit-btn');
         const spinner = form.querySelector('.animate-spin');
         
-        // FormData kullanımı: Dosyaları sunucuya göndermenin tek yolu
+
         const veri = new FormData(form);
-        veri.append('rol', tip === 'customer' ? 'musteri' : 'satici');
+        veri.append('rol', tip == 'customer' ? 'musteri' : 'satici');
 
         submitBtn.disabled = true;
         spinner.classList.remove('hidden');
@@ -80,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const cevap = await fetch('/kayit-ol', {
                 method: 'POST',
-                body: veri // JSON.stringify YAPILMAZ!
+                body: veri 
             });
 
             const sonuc = await cevap.json();

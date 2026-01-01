@@ -1,4 +1,4 @@
-/* Genel Sayfa Ayarları */
+
 body {
     background-color: #f7f5ef; 
     font-family: 'Georgia', serif; 
@@ -23,7 +23,7 @@ body {
                 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* Giriş Alanları (Input) Stilleri */
+
 .ana-girdi-stili {
     width: 100%;
     padding: 15px;
@@ -42,7 +42,7 @@ body {
     box-shadow: 0 0 0 1px rgba(255, 153, 51, 0.5);
 }
 
-/* Buton Tasarımları */
+
 .home-taste-buton {
     padding: 12px 25px;
     border: none;

@@ -21,8 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const yeniNo = siparisNumarasiUret();
         siparisSpan.innerText = yeniNo;
         
-        // Mühendislik Notu: Normalde burada fetch ile 
-        // veritabanına "Sipariş Tamamlandı" kaydı atılır.
+       
     }
 });
      

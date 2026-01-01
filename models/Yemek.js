@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config/db'); // db.js yolun
+const sequelize = require('../config/db');
+
 
 const Yemek = sequelize.define('Yemek', {
     id: {
@@ -24,7 +25,6 @@ const Yemek = sequelize.define('Yemek', {
         type: DataTypes.STRING,
         allowNull: false
     },
-    // Kızların formundan gelen yeni alanlar
     porsiyon: {
         type: DataTypes.STRING,
         allowNull: true
@@ -50,8 +50,8 @@ const Yemek = sequelize.define('Yemek', {
         allowNull: false
     }
 }, {
-    tableName: 'yemekler', // Hocanın notlarındaki gibi tablo ismi 
-    timestamps: true // Kayıt zamanlarını tutmak için [cite: 1831]
+    tableName: 'yemekler', 
+    timestamps: true 
 });
 
 module.exports = Yemek;

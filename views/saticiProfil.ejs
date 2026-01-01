@@ -5,134 +5,215 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= satici.ad_soyad %> - Profil</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css"> </head>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        :root {
+            --primary-orange: #ff8c00;
+            --bg-cream: #fdfaf3; 
+            --dark-text: #2d3436;
+        }
+            
+        body {
+            background-color: var(--bg-cream);
+            color: var(--dark-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+    
+        .navbar {
+            background-color: white !important;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-name {
+            color: var(--primary-orange);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .hometaste-card {
+            background: white;
+            border-radius: 20px; 
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-price {
+            color: var(--primary-orange);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .btn-hometaste {
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-hometaste:hover {
+            background-color: #e67e00;
+            color: white;
+        }
+
+        .btn-outline-hometaste {
+            border: 2px solid var(--primary-orange);
+            color: var(--primary-orange);
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            border-bottom: 3px solid var(--primary-orange);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm mb-4">
+    <nav class="navbar navbar-expand-lg sticky-top mb-4">
         <div class="container">
-            <a class="navbar-brand" href="/">Ev Hanımı Mutfağı</a>
-            
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Ana Sayfa</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/siparis">Yemek Keşfet</a></li>
-                </ul>
-
-                <div class="d-flex align-items-center">
-                    <% if (typeof user !== 'undefined' && user) { %>
-                        <span class="me-3">Hoş geldin, <b><%= user.ad_soyad %></b></span>
-                        <a href="/sepet" class="btn btn-sm btn-primary">Sepetim</a>
-                        <a href="/" class="btn btn-sm btn-outline-danger ms-2">Çıkış</a>
-                    <% } else { %>
-                        <a href="/giris" class="btn btn-sm btn-outline-primary me-2">Giriş Yap</a>
-                        <a href="/kayit" class="btn btn-sm btn-primary">Kaydol</a>
-                    <% } %>
-                </div>
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="/img/Minimalistlogodesi.png" width="40" class="me-2" alt="Logo">
+                <span class="brand-name">HomeTaste</span>
+            </a>
+            <div class="d-flex gap-2">
+                <% if (typeof user != 'undefined' && user) { %>
+                    <a href="/sepet" class="btn btn-outline-hometaste btn-sm">Sepetim</a>
+                    <a href="/cikis" class="btn btn-hometaste btn-sm">Çıkış</a>
+                <% } else { %>
+                    <a href="/giris" class="btn btn-outline-hometaste btn-sm">Giriş</a>
+                    <a href="/kayit" class="btn btn-hometaste btn-sm">Kaydol</a>
+                <% } %>
             </div>
         </div>
     </nav>
 
-    <div class="container">
+    <div class="container py-4">
         <div class="row">
             <div class="col-md-4">
-                <div class="card p-3 shadow-sm text-center">
-                    <img src="/img/profil-avatar.png" class="rounded-circle mx-auto mb-3" width="150" alt="Profil">
-                    <h3><%= satici.ad_soyad %></h3>
-                    <p class="text-muted"><%= satici.il_ilce %></p>
+                <div class="hometaste-card text-center">
+                    <div class="mb-3">
+                        <img src="/img/profil-avatar.png" class="rounded-circle border p-1" width="120">
+                    </div>
+                    <h4 class="fw-bold"><%= satici.ad_soyad %></h4>
+                    <p class="text-muted"><i class="bi bi-geo-alt"></i> <%= satici.il_ilce %></p>
                     <hr>
-                    <p><b>Adres:</b> <%= satici.adres %></p>
-                    <p><b>Telefon:</b> <%= satici.telefon %></p>
+                    <div class="text-start small">
+                        <p><strong>Adres:</strong> <%= satici.adres %></p>
+                        <p><strong>İletişim:</strong> <%= satici.telefon %></p>
+                    </div>
+                </div>
+
+                <div class="hometaste-card bg-light">
+                    <h6 class="fw-bold mb-3"> Deneyiminizi Paylaşın</h6>
+                    <form action="/yorum" method="POST">
+                        <input type="hidden" name="satici_id" value="<%= satici.id %>">
+                        <div class="mb-2">
+                            <input type="text" name="kullanici_ad" class="form-control" placeholder="Adınız" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="yorum_metni" class="form-control" rows="3" placeholder="Yorumunuz..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-hometaste w-100 btn-sm">Gönder</button>
+                    </form>
                 </div>
             </div>
 
             <div class="col-md-8">
-                <h2 class="mb-4">Yemeklerim</h2>
+                <h3 class="section-title"> Menü</h3>
                 <div class="row">
                     <% yemekler.forEach(function(yemek) { %>
-    <div class="col-md-6 mb-3">
-        <div class="card h-100 shadow-sm">
-            <img src="<%= yemek.resim %>" class="card-img-top" alt="<%= yemek.ad %>">
-            <div class="card-body text-center">
-                <h5 class="card-title"><%= yemek.ad %></h5>
-                <p class="card-text text-success fw-bold"><%= yemek.fiyat %> TL</p>
-                
-                <button class="btn btn-sm btn-outline-info mb-2" 
-                        data-bs-toggle="modal" 
-                        data-bs-target="#ingredientModal"
-                        data-item-name="<%= yemek.ad %>"
-                        data-ingredients="<%= yemek.icerik %>"
-                        data-allergens="<%= yemek.alerjen_bilgisi %>">
-                    Detaylar
-                </button>
-                
-                <button class="btn btn-sm btn-outline-success add-to-cart" data-item="<%= yemek.ad %>">
-                    Sepete Ekle
-                </button>
-            </div>
-        </div>
-    </div>
-<% }); %>
+                        <div class="col-md-6 mb-4">
+                            <div class="product-card shadow-sm h-100">
+                                <img src="<%= yemek.resim %>" class="card-img-top" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="fw-bold"><%= yemek.ad %></h5>
+                                    <p class="product-price"><%= yemek.fiyat %> ₺</p>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-hometaste btn-sm flex-grow-1" 
+                                                data-bs-toggle="modal" 
+                                                data-bs-target="#ingredientModal"
+                                                data-item-name="<%= yemek.ad %>"
+                                                data-ingredients="<%= yemek.icerik %>"
+                                                data-allergens="<%= yemek.alerjen_bilgisi %>">
+                                            Detay
+                                        </button>
+                                        <button class="btn btn-hometaste btn-sm flex-grow-1 add-to-cart" data-item="<%= yemek.ad %>">
+                                            Ekle +
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+
+                <div class="mt-5">
+                    <h4 class="section-title">Değerlendirmeler</h4>
+                    <% if (typeof yorumlar != 'undefined' && yorumlar.length > 0) { %>
+                        <% yorumlar.forEach(function(yorum) { %>
+                            <div class="hometaste-card py-3 mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold text-primary"><%= yorum.kullanici_ad %></h6>
+                                    <span class="badge bg-light text-dark">Yeni</span>
+                                </div>
+                                <p class="mb-0 text-muted small"><%= yorum.yorum_metni %></p>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p class="text-muted italic">Henüz yorum yok.</p>
+                    <% } %>
                 </div>
             </div>
         </div>
     </div>
-  <div class="card p-3 mt-4 bg-light shadow-sm">
-    <h6>Bize Yorum Bırakın</h6>
-    <% if (typeof mesaj !== 'undefined' && mesaj === 'basarili') { %>
-    <div class="alert alert-success mt-2">
-        Teşekkür ederiz! Yorumunuz başarıyla kaydedildi.
-    </div>
-<% } %>
-    <form action="/yorum-yap" method="POST">
-        <input type="hidden" name="satici_id" value="<%= satici.id %>">
-        
-        <div class="mb-2">
-            <input type="text" name="kullanici_ad" class="form-control" placeholder="Adınız Soyadınız" required>
-        </div>
-        <div class="mb-2">
-            <textarea name="yorum_metni" class="form-control" placeholder="Yemekler hakkındaki düşünceleriniz..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-sm">Gönder</button>
-    </form>
-   </div>
-   <div class="mt-5">
-    <h5 class="border-bottom pb-2">Müşteri Değerlendirmeleri</h5>
-    
-    <div class="list-group mt-3">
-        <% if (typeof yorumlar !== 'undefined' && yorumlar.length > 0) { %>
-            <% yorumlar.forEach(function(yorum) { %>
-                <div class="list-group-item border-0 border-bottom bg-transparent px-0">
-                    <div class="d-flex w-100 justify-content-between align-items-center">
-                        <h6 class="mb-1 text-primary"><b><%= yorum.kullanici_ad %></b></h6>
-                        <small class="text-muted">刚刚 (Yeni)</small> 
-                    </div>
-                    <p class="mb-1 text-secondary"><%= yorum.yorum_metni %></p>
+
+    <div class="modal fade" id="ingredientModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 20px;">
+                <div class="modal-header border-0">
+                    <h5 class="fw-bold" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-            <% }); %>
-        <% } else { %>
-            <div class="text-center py-4">
-                <p class="text-muted">Henüz yorum yapılmamış. İlk yorumu sen yap!</p>
+                <div class="modal-body pt-0">
+                    <h6 class="fw-bold text-muted">İçindekiler</h6>
+                    <p id="ingredientContent" class="small"></p>
+                    <h6 class="fw-bold text-danger mt-3">Alerjenler</h6>
+                    <p id="allergenContent" class="small"></p>
+                </div>
             </div>
-        <% } %>
+        </div>
     </div>
-</div>
-<div class="modal fade" id="ingredientModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Ürün Detayı</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <h6>Malzemeler:</h6>
-        <ul id="ingredientListContent"></ul>
-        <hr>
-        <h6>Alerjen Bilgisi:</h6>
-        <div id="allergenInfoContent"></div>
-      </div>
-    </div>
-  </div>
-</div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const ingredientModal = document.getElementById('ingredientModal');
+        ingredientModal.addEventListener('show.bs.modal', event => {
+            const btn = event.relatedTarget;
+            document.getElementById('modalTitle').innerText = btn.getAttribute('data-item-name');
+            document.getElementById('ingredientContent').innerText = btn.getAttribute('data-ingredients') || 'Bilgi yok.';
+            document.getElementById('allergenContent').innerText = btn.getAttribute('data-allergens') || 'Bilgi yok.';
+        });
+    </script>
 </body>
 </html>

@@ -47,7 +47,7 @@
         <div id="customer-form" class="form-section bg-white rounded-2xl shadow-xl p-8 border border-stone-100">
             <h2 class="text-2xl font-bold text-center mb-6">Müşteri Kaydı</h2>
             <p id="c_uyari" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center mb-4"></p>
-            <form id="customer-register-form" class="space-y-4">
+            <form id="customer-register-form" action="/kayit" method="POST"class="space-y-4">
                 <div><label class="block text-sm font-bold mb-1">Ad Soyad</label><input type="text" name="name" class="input-field" required></div>
                 <div><label class="block text-sm font-bold mb-1">Telefon</label><input type="tel" name="phone" class="input-field" required></div>
                 <div><label class="block text-sm font-bold mb-1">E-posta</label><input type="email" name="email" class="input-field" required></div>
@@ -62,7 +62,7 @@
         <div id="seller-form" class="form-section bg-white rounded-2xl shadow-xl p-8 border border-stone-100">
             <h2 class="text-2xl font-bold text-center mb-6">Satıcı (Ev Sahibi) Kaydı</h2>
             <p id="s_uyari" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center mb-4"></p>
-            <form id="seller-register-form" class="space-y-4" enctype="multipart/form-data">
+            <form id="seller-register-form" action="/kayit" method="POST" class="space-y-4">
                 <div class="mb-4">
                     <label class="block text-sm font-bold text-stone-600 mb-1">Profil Fotoğrafı</label>
                     <div id="profilKutusu" class="relative border-2 border-dashed border-stone-300 rounded-xl p-4 text-center bg-stone-50 cursor-pointer hover:border-primary-orange transition">

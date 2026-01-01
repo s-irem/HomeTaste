@@ -289,7 +289,7 @@ router.get('/:kategori', (req, res) => {
     const secilenKategori = req.params.kategori;
     
     
-    const filtrelenmisYemekler = yemekData.filter(yemek => yemek.kategori === secilenKategori);
+    const filtrelenmisYemekler = yemekData.filter(yemek => yemek.kategori == secilenKategori);
 
     res.render("siparis", {
         yemekler: filtrelenmisYemekler,

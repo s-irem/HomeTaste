@@ -18,10 +18,14 @@ const Sepet = sequelize.define('Sepet', {
     adet: {
         type: DataTypes.INTEGER,
         defaultValue: 1
+    }, 
+    fiyat: { 
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: false
     }
 }, {
-    tableName: 'basket', // MySQL'deki tablo adın
-    timestamps: false
+    tableName: 'basket', 
+    timestamps: false  
 });
 
 module.exports = Sepet;

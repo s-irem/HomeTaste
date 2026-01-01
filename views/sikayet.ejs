@@ -10,68 +10,59 @@
     <section id="sikayet-bolumu-konteyner">
         <div class="form-kapsayici">
             <h2 class="form-baslik">💬 Şikayet / Geri Bildirim Formu</h2>
+            <p class="form-alt-baslik">Kalitemizi artırmak için lütfen rolünüzü seçerek başlayınız.</p>
             
-            <div class="mesaj-alani" style="margin-bottom: 20px;">
-                <% if (typeof status !== 'undefined') { %>
-                    <% if (status === 'success') { %>
-                        <div class="alert alert-success" style="padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px;">
-                            Sayın <strong><%= userName %></strong>, kaydınız başarıyla doğrulandı. Şikayetiniz sisteme iletildi.
-                        </div>
-                    <% } %>
-
-                    <% if (status === 'error') { %>
-                        <div class="alert alert-danger" style="padding: 15px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 5px;">
-                            Hata: Girdiğiniz e-posta adresi sistemimizde kayıtlı değildir!
-                        </div>
-                    <% } %>
-                <% } %>
-            </div>
-
-            <form action="/sikayet-gonder" method="POST" id="anaSikayetFormu">
-                
-                <div class="form-grup">
-                    <h3 class="grup-baslik">1. Kim Olarak Şikayette Bulunuyorsunuz?</h3>
-                    <div class="rol-secim-alani">
-                        <label for="rolMusteri" class="rol-kart">
-                            <input type="radio" name="kullaniciRolu" value="musteri" id="rolMusteri" required> 
-                            <span>🍴 Müşteri (Tüketici)</span>
-                        </label>
-                        <label for="rolSatici" class="rol-kart">
-                            <input type="radio" name="kullaniciRolu" value="satici" id="rolSatici"> 
-                            <span>🍳 Satıcı (Ev Sahibi)</span>
-                        </label>
-                    </div>
+            <div class="form-grup">
+                <h3 class="grup-baslik">1. Kim Olarak Şikayette Bulunuyorsunuz?</h3>
+                <div class="rol-secim-alani">
+                    <label for="rolMusteri" class="rol-kart">
+                        <input type="radio" name="kullaniciRolu" value="musteri" id="rolMusteri" required> 
+                        <span>🍴 Müşteri (Tüketici)</span>
+                    </label>
+                    <label for="rolSatici" class="rol-kart">
+                        <input type="radio" name="kullaniciRolu" value="satici" id="rolSatici"> 
+                        <span>🍳 Satıcı (Ev Sahibi)</span>
+                    </label>
                 </div>
-                
-                <hr class="ayrac">
+            </div>
+            
+            <hr class="ayrac">
 
+            <form id="anaSikayetFormu" style="display: none;"> 
                 <div class="form-grup">
                     <h3 class="grup-baslik">2. Konu ve İletişim</h3>
-                    <input type="email" name="email" id="iletisimEposta" class="ana-girdi-stili" placeholder="Kayıtlı E-posta Adresiniz" required>
-                    
-                    <select name="sikayetSebebi" id="secilenSikayetSebebi" class="ana-girdi-stili" required>
-                        <option value="" disabled selected>-- Şikayet Sebebi Seçiniz --</option>
-                        <option value="kalite">Yemek Kalitesi</option>
-                        <option value="gecikme">Teslimat Gecikmesi</option>
-                        <option value="yanlis_urun">Yanlış Ürün</option>
-                        <option value="diger">Diğer</option>
+                    <select id="secilenSikayetSebebi" class="ana-girdi-stili" required>
+                        <option value="" disabled selected>-- Lütfen Seçim Yapınız --</option>
                     </select>
+                    <input type="email" id="iletisimEposta" class="ana-girdi-stili" placeholder="E-posta Adresiniz" required>
+                </div>
+                
+                <div id="musteriOzelAlanlari" style="display: none;">
+                    <input type="text" id="siparisNo" class="ana-girdi-stili" placeholder="Sipariş Numaranız">
+                    <input type="text" id="isletmeAdi" class="ana-girdi-stili" placeholder="İşletme Adı">
+                </div>
+
+                <div id="saticiOzelAlanlari" style="display: none;">
+                    <input type="text" id="islemNo" class="ana-girdi-stili" placeholder="İşlem Numaranız">
+                    <input type="text" id="magazaKodu" class="ana-girdi-stili" placeholder="Mağaza Kodunuz">
                 </div>
 
                 <div class="form-grup">
                     <h3 class="grup-baslik">3. Şikayet Detayı</h3>
-                    <input type="text" name="baslik" class="ana-girdi-stili" placeholder="Şikayet Başlığı" required>
-                    <textarea name="mesaj" class="ana-girdi-stili" placeholder="Lütfen detayları buraya yazınız..." rows="5" required></textarea>
+                    <input type="text" id="sikayetBasligi" class="ana-girdi-stili" placeholder="Şikayet Başlığı" required>
+                    <textarea id="sikayetAciklaması" class="ana-girdi-stili" placeholder="Detayları yazınız..." rows="5" required></textarea>
                 </div>
 
                 <div class="form-grup">
-                    <h3 class="grup-baslik">4. Gönderim</h3>
-                    <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 10px;">
-                        * Formu gönderdiğinizde e-posta adresiniz veritabanımızdan otomatik olarak doğrulanacaktır.
-                    </p>
-                    <button type="submit" id="btnGonder" class="home-taste-buton turuncu-buton" style="width:100%;">
-                        Şikayeti Doğrula ve Gönder
-                    </button>
+                    <h3 class="grup-baslik">4. Doğrulama ve Gönderim</h3>
+                    <div class="dogrulama-alani-kapsayici">
+                        <input type="tel" id="telefonNo" class="ana-girdi-stili" placeholder="Telefon Numaranız">
+ 
+                        <button type="button" id="btnDogrula" class="home-taste-buton turuncu-buton">Doğrula</button>
+                    </div>
+                    <div id="bilgiMesaji" style="margin-top: 10px;"></div>
+                    
+                    <button type="submit" id="btnGonder" class="home-taste-buton turuncu-buton" style="width:100%; margin-top:10px;" disabled>Formu Gönder</button>
                 </div>
             </form>
         </div>

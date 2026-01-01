@@ -1,28 +1,46 @@
-<div id="sikayet-bolumu-konteyner">
-    <div class="form-kapsayici">
-        <h2 style="text-align: center; color: #ff8c00;">Şifre Yenileme</h2>
-        <p style="text-align: center; font-size: 0.9em; margin-bottom: 25px;">
-            Lütfen kayıtlı bilgilerinizi girerek yeni şifrenizi belirleyin.
-        </p>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>HomeTaste - Şifre Yenileme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-[#FAF8F3]">
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-stone-200">
+            <h2 class="text-2xl font-black text-center text-[#292524] mb-2">Şifre Yenileme</h2>
+            <p class="text-center text-stone-500 text-sm mb-6">Bilgilerinizi girerek yeni şifrenizi belirleyin.</p>
 
-        <% if (status === 'error') { %>
-            <div style="background:#f8d7da; color:#721c24; padding:10px; border-radius:4px; margin-bottom:15px;">
-                ❌ Bilgiler eşleşmedi! Lütfen e-posta ve telefonunuzu kontrol edin.
-            </div>
-        <% } %>
+            <% if (status == 'error') { %>
+                <div class="bg-red-100 text-red-700 p-3 rounded-lg text-xs text-center mb-4">
+                    Bilgiler eşleşmedi! Lütfen e-posta ve telefonunuzu kontrol edin.
+                </div>
+            <% } %>
 
-        <form action="/sifre-guncelle" method="POST">
-            <input type="email" name="email" placeholder="E-posta Adresiniz" required class="ana-girdi-stili">
-            <input type="text" name="telefon" placeholder="Sistemde Kayıtlı Telefonunuz" required class="ana-girdi-stili">
-            <input type="password" name="yeniSifre" placeholder="Yeni Şifreniz" required class="ana-girdi-stili">
+            <form action="/sifre-guncelle" method="POST" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-stone-600">E-posta</label>
+                    <input type="email" name="email" required class="w-full p-3 border rounded-xl outline-none focus:border-[#FF8C42]" placeholder="ornek@mail.com">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-stone-600">Telefon</label>
+                    <input type="text" name="telefon" required class="w-full p-3 border rounded-xl outline-none focus:border-[#FF8C42]" placeholder="05XX XXX XX XX">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-stone-600">Yeni Şifre</label>
+                    <input type="password" name="yeniSifre" required class="w-full p-3 border rounded-xl outline-none focus:border-[#FF8C42]" placeholder="******">
+                </div>
+                
+                <button type="submit" class="w-full bg-[#FF8C42] text-white font-bold py-3 rounded-xl hover:bg-[#e67e00] transition shadow-md">
+                    Şifremi Güncelle
+                </button>
+            </form>
             
-            <button type="submit" class="home-taste-buton turuncu-buton" style="width: 100%; padding: 15px; border:none; cursor:pointer;">
-                Şifremi Güncelle
-            </button>
-        </form>
-        
-        <div style="text-align: center; margin-top: 20px;">
-            <a href="/giris" style="color: #666; text-decoration: none;">← Giriş Sayfasına Dön</a>
+            <div class="mt-6 text-center text-sm">
+                <a href="/giris" class="text-stone-500 hover:text-[#FF8C42] transition">← Giriş Sayfasına Dön</a>
+            </div>
         </div>
     </div>
-</div>
+</body>
+</html>

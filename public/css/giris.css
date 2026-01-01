@@ -7,7 +7,6 @@ body {
     padding: 0;
 }
 
-/* Formun açılış animasyonu için basit yapı */
 #girisFormu {
     opacity: 0;
     display: none;
@@ -19,13 +18,13 @@ body {
     display: block;
 }
 
-/* Rol butonlarına tıklandığında gelecek olan çerçeve */
+
 .role-box-secili {
     border-color: #FF8C42 !important;
     transform: scale(1.02);
 }
 
-/* Butonun üzerine gelince ufak hareket */
+
 .role-box:hover {
     transform: translateY(-3px);
 }

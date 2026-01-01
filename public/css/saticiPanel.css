@@ -1,130 +1,161 @@
-        .admin-container { padding: 40px; max-width: 1200px; margin: auto; }
-        .grid-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
-        .form-section, .list-section { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #444; }
-        .form-row { display: flex; gap: 10px; }
-        .form-row > div { flex: 1; }
-        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
-        .btn-kaydet { background: #ff8c00; color: white; border: none; padding: 12px; width: 100%; cursor: pointer; border-radius: 6px; font-weight: bold; font-size: 16px; transition: 0.3s; }
-        .btn-kaydet:hover { background: #e67e00; }
-        
-        /* Canlı Ürün Listesi Stilleri */
-        .product-card { display: flex; align-items: center; justify-content: space-between; padding: 15px; border-bottom: 1px solid #eee; transition: 0.2s; }
-        .product-card:hover { background: #fffcf9; }
-        .product-info { display: flex; align-items: center; gap: 15px; }
-        .product-img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
-        .status-badge { padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: bold; }
-        .status-active { background: #e6fffa; color: #2c7a7b; }
-        .status-passive { background: #fff5f5; color: #c53030; }
-        /* Ürün listesi alanını sabitleyelim */
-    .list-section { 
-        background: white; 
-        padding: 20px; 
-        border-radius: 12px; 
-        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        height: 600px; /* Sabit yükseklik */
-        display: flex;
-        flex-direction: column;
-    }
-
-    .product-list { 
-        overflow-y: auto; /* İçerik taşarsa kaydırma çubuğu çıksın */
-        flex-grow: 1;
-        padding-right: 10px;
-    }
-
-    /* Kaydırma çubuğunu güzelleştirelim */
-    .product-list::-webkit-scrollbar { width: 6px; }
-    .product-list::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
-
-    /* Ürün kartlarını daha kompakt yaptık */
-    .product-card { 
-        display: flex; 
-        flex-direction: column; /* Bilgileri alt alta aldık */
-        gap: 8px;
-        padding: 12px; 
-        border: 1px solid #f0f0f0;
-        border-radius: 8px;
-        margin-bottom: 10px;
-    }
-
-    .product-header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .product-img { 
-        width: 45px; 
-        height: 45px; 
-        object-fit: cover; 
-        border-radius: 6px; 
-    }
-
-    .product-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid #fafafa;
-        padding-top: 8px;
-    }
-    /* Tablo Tasarımı */
-.table-responsive {
-    overflow-x: auto;
-    max-height: 500px; /* Kaydırma özelliği */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FAF8F3;
+    color: #292524;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
 }
 
+.brand-logo {
+    height: 66px; /* büyüttük */
+    transition: transform 0.3s ease;
+}
+
+.brand-name {
+    font-size: 40px; /* büyüttük */
+    font-weight: 900;
+    color: #FF8C42; /* default turuncu */
+    letter-spacing: -0.8px;
+    transition: color 0.3s ease;
+}
+
+/* Hover efekti */
+.brand:hover .brand-name {
+    color: #1f2937; /* koyu lacivert */
+}
+
+.brand:hover .brand-logo {
+    transform: scale(1.08);
+}
+
+
+
+.admin-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* BAŞLIK */
+.admin-container h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.admin-container p {
+    color: #78716c;
+}
+
+/* KART YAPISI */
+.panel-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid #e7e5e4;
+    font-size: 14px;
+    background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #FF8C42;
+}
+
+/* BUTON */
+.btn-kaydet {
+    background-color: #FF8C42;
+    color: #fff;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-kaydet:hover {
+    background-color: #f97316;
+}
+
+/* TABLO */
 .custom-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
 }
 
 .custom-table th {
-    background-color: #fcfaf7;
-    color: var(--dark-color);
     text-align: left;
-    padding: 12px;
-    border-bottom: 2px solid var(--primary-color);
-    position: sticky; /* Başlık sabit kalsın */
-    top: 0;
+    font-size: 13px;
+    color: #78716c;
+    padding-bottom: 12px;
 }
 
 .custom-table td {
-    padding: 12px;
-    border-bottom: 1px solid #eee;
+    padding: 16px 0;
     vertical-align: middle;
+    border-top: 1px solid #f1f1f1;
 }
 
+/* ÜRÜN RESMİ */
 .table-img {
-    width: 50px;
-    height: 50px;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
     object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid #ddd;
 }
 
-/* Durum Etiketleri */
+/* DURUM */
 .status-pill {
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.pill-active { background: #d4edda; color: #155724; }
-.pill-passive { background: #f8d7da; color: #721c24; }
+.pill-active {
+    background-color: #dcfce7;
+    color: #166534;
+}
 
-/* Butonlar */
-.action-btns { display: flex; gap: 8px; }
-.btn-action {
+.pill-passive {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* SİL BUTONU */
+.btn-delete {
+    color: #ef4444;
+    font-weight: 700;
     text-decoration: none;
-    padding: 5px 8px;
-    border-radius: 4px;
-    background: #f0f0f0;
-    transition: 0.2s;
 }
-.btn-action:hover { background: #e0e0e0; }
-.btn-delete:hover { background: #fee2e2; }
+
+.btn-delete:hover {
+    text-decoration: underline;
+}

@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HomeTaste - Lezzetleri Keşfet</title>
-
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/siparis.css">
 </head>
@@ -14,79 +13,87 @@
     <h2 class="section-title">Canın Bugün Ne Çekiyor?</h2>
     <p class="section-subtitle">Ev yapımı lezzetleri kategoriye göre keşfet</p>
 
-   <div class="category-wrapper kategori-alani">
-    <% kategoriler.forEach(kategori => { %>
-        <div 
-            class="cat-card <%= kategori.ad == 'Hepsi' ? 'active' : '' %>"
-            data-kategori="<%= kategori.ad %>">
-
-            <div class="cat-img-box">
-                <img src="/img/<%= kategori.resim %>" alt="<%= kategori.ad %>">
+    <div class="category-wrapper kategori-alani">
+        <% kategoriler.forEach(kategori => { %>
+            <div class="cat-card <%= kategori.ad == 'Hepsi' ? 'active' : '' %>" data-kategori="<%= kategori.ad %>">
+                <div class="cat-img-box">
+                    <img src="/img/<%= kategori.resim %>" alt="<%= kategori.ad %>">
+                </div>
+                <span><%= kategori.ad %></span>
             </div>
-
-            <span><%= kategori.ad %></span>
-        </div>
-    <% }) %>
-</div>
+        <% }) %>
+    </div>
 </section>
 
 <div class="main-content">
-    <aside class="sidebar">
-
-        <div class="cart-box">
-            <h3>🛒 Sepetim</h3>
-            <div id="sepetIcerik"></div>
-
-            <div class="cart-total">
-                <span>Toplam:</span>
-                <strong id="sepetToplam">0 ₺</strong>
-            </div>
-
-            <button class="cart-btn">Siparişi Tamamla</button>
+<aside class="sidebar">
+    <div class="cart-box">
+        <h3>Sepetim</h3>
+        
+        <div id="sepet-listesi">
+            <% if (typeof sepet != 'undefined' && sepet.length > 0) { %>
+                <% sepet.forEach(item => { %>
+                    <div class="cart-item" style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #eee;">
+                        <div>
+                            <strong><%= item.Yemek ? item.Yemek.ad : 'Ürün' %></strong><br>
+                            <small><%= item.adet %> adet</small>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="item-fiyat" style="display:none;"><%= item.fiyat * item.adet %></span>
+                            <strong><%= (item.fiyat * item.adet).toFixed(2) %> ₺</strong>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p style="text-align: center; color: #888; padding: 20px;">Sepetiniz şu an boş.</p>
+            <% } %>
         </div>
 
-        <div class="filter-group">
-            <h3>Sıralama</h3>
-            <label class="filter-option"><input type="radio" name="sort"> Önerilenler</label>
-            <label class="filter-option"><input type="radio" name="sort"> En Düşük Fiyat</label>
-            <label class="filter-option"><input type="radio" name="sort"> En Yüksek Fiyat</label>
+        <div class="cart-total">
+            <span>Toplam:</span>
+            <strong id="sepetToplam">0.00 ₺</strong>
         </div>
 
-        <div class="filter-group">
-            <h3>Özellikler</h3>
-            <label class="filter-option"><input type="checkbox"> Sıcak Servis</label>
-            <label class="filter-option"><input type="checkbox"> Vejetaryen</label>
+        <button class="cart-btn" onclick="window.location.href='/odeme'">Siparişi Tamamla</button>
+    </div>
+</aside>
+        <div class="filter-group" style="margin-top: 20px; padding: 15px; background: #fff; border-radius: 15px;">
+            <h3 style="font-size: 1rem; margin-bottom: 10px;">Sıralama</h3>
+            <label class="filter-option" style="display: block; margin-bottom: 8px; font-size: 0.9rem;">
+                <input type="radio" name="sort"> Önerilenler
+            </label>
+            <label class="filter-option" style="display: block; font-size: 0.9rem;">
+                <input type="radio" name="sort"> En Düşük Fiyat
+            </label>
         </div>
-
     </aside>
 
     <section class="products-area">
         <div class="products-grid">
-
-            <% yemekler.forEach(yemek =>
-             { %>
+            <% yemekler.forEach(yemek => { %>
                 <div class="food-card">
                     <img src="<%= yemek.resim %>" class="card-img">
-
                     <div class="card-body">
                         <span class="food-cat-tag"><%= yemek.kategori %></span>
+                        <% if (yemek.Kullanici) { %>
+                        <a href="/saticiProfil/<%= yemek.Kullanici.email %>" style="color: #FF8C42; font-size: 0.8rem; display: block;">
+                             <%= yemek.Kullanici.ad_soyad %>
+                        </a>
+                         <% } %>
                         <h4 class="food-title"><%= yemek.ad %></h4>
-
                         <div class="card-footer">
                             <span class="price"><%= yemek.fiyat %> ₺</span>
-                            <button 
-                                class="add-btn"
-                                data-ad="<%= yemek.ad %>"
-                                data-fiyat="<%= yemek.fiyat %>"
-                                data-id="<%= yemek.id %>"
-                                onclick="veritabaninaEkle(this)">
+                            <button class="add-btn" 
+                                    data-id="<%= yemek.id %>" 
+                                    data-ad="<%= yemek.ad %>" 
+                                    data-fiyat="<%= yemek.fiyat %>" 
+                                    onclick="veritabaninaEkle(this)">
                                 +
                             </button>
                         </div>
                     </div>
                 </div>
             <% }) %>
-
         </div>
     </section>
 </div>

@@ -1,4 +1,4 @@
-// İleri tarih alanı kontrolü
+
 function teslimatZamaniAyarla(goster) {
     const ileriTarihAlani = document.querySelector('#ileriTarihSecim');
     const tumGirisler = ileriTarihAlani.querySelectorAll('input');
@@ -12,7 +12,7 @@ function teslimatZamaniAyarla(goster) {
     }
 }
 
-// Kart alanlarını gizle/göster
+
 function kartBilgisiYonet(kartlaMi) {
     const kartSarmaAlani = document.querySelector('#kartBilgileriWrapper');
     const kartInputlari = kartSarmaAlani.querySelectorAll('input');
@@ -24,12 +24,11 @@ function kartBilgisiYonet(kartlaMi) {
         kartSarmaAlani.classList.add('hidden');
         kartInputlari.forEach(input => {
             input.required = false;
-            input.value = ''; // Gizlenince içini temizle
+            input.value = ''; 
         });
     }
 }
 
-// Temassız teslimat seçildiğinde ödeme yöntemlerini kısıtla
 function temassizTeslimatAyarla(isaretliMi) {
     const odemeSecenekleri = document.querySelectorAll('input[name="odemeYontemi"]');
     const onlineKartInput = document.querySelector('#onlineKart');
@@ -47,19 +46,17 @@ function temassizTeslimatAyarla(isaretliMi) {
     }
 }
 
-// Form gönderim kontrolü ve başlangıç ayarları
 document.addEventListener('DOMContentLoaded', () => {
     const odemeFormu = document.querySelector('form');
-    
-    // Varsayılan olarak kart alanını göster
+r
     kartBilgisiYonet(true);
 
     if (odemeFormu) {
         odemeFormu.addEventListener('submit', (e) => {
-            // Sepette ürün var mı kontrol et (EJS'deki urun-satiri sınıflarını sayar)
+
             const urunSayisi = document.querySelectorAll('.urun-satiri').length;
-            
-            if (urunSayisi === 0) {
+
+            if (urunSayisi == 0) {
                 e.preventDefault();
                 alert("Sepetiniz boş! Lütfen önce ürün ekleyin.");
                 window.location.href = "/siparis";

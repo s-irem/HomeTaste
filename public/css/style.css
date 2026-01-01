@@ -41,5 +41,10 @@ h1, h2, h3, .nav-link, .btn {
     color: white;
 }
 .carousel-control-prev, .carousel-control-next {
-    width: 5%; /* Okların alanını daraltır */
+    width: 5%; 
+}
+#carousel-items-container img {
+    max-height: 500px; 
+    object-fit: contain;
+    background-color: #2C2F33;
 }
