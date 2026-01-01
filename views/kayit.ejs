@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>HomeTaste - Kayıt Ol</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/kayit.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-orange': '#FF8C42', 
+                        'primary-beige': '#FAF8F3',
+                        'dark-text': '#292524', 
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-primary-beige">
+
+<div class="container mx-auto p-4 max-w-4xl min-h-screen">
+    <h1 class="text-4xl font-black text-center mb-4 mt-10 text-dark-text">
+        <span class="text-primary-orange">Home</span>Taste Kayıt
+    </h1>
+    <p class="text-center text-stone-600 mb-10">Rolünüzü seçerek lezzet yolculuğuna başlayın.</p>
+
+    <div class="flex flex-col md:flex-row justify-center gap-6 mb-10">
+        <div id="customer-select" class="role-box cursor-pointer flex-1 bg-white p-6 rounded-2xl border-2 border-stone-200 shadow-md text-center hover:shadow-lg transition duration-300">
+            <div class="text-5xl mb-4 text-primary-orange"><i class="fas fa-utensils"></i></div>
+            <h3 class="font-bold text-xl text-dark-text">Müşteriyim</h3>
+            <p class="text-sm text-stone-500">Yemek siparişi vermek istiyorum.</p>
+        </div>
+
+        <div id="seller-select" class="role-box cursor-pointer flex-1 bg-white p-6 rounded-2xl border-2 border-stone-200 shadow-md text-center hover:shadow-lg transition duration-300">
+            <div class="text-5xl mb-4 text-primary-orange"><i class="fas fa-store"></i></div>
+            <h3 class="font-bold text-xl text-dark-text">Satıcıyım</h3>
+            <p class="text-sm text-stone-500">Yemeklerimi satmak istiyorum.</p>
+        </div>
+    </div>
+    
+    <div class="max-w-2xl mx-auto">
+        <div id="customer-form" class="form-section bg-white rounded-2xl shadow-xl p-8 border border-stone-100">
+            <h2 class="text-2xl font-bold text-center mb-6">Müşteri Kaydı</h2>
+            <p id="c_uyari" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center mb-4"></p>
+            <form id="customer-register-form" class="space-y-4">
+                <div><label class="block text-sm font-bold mb-1">Ad Soyad</label><input type="text" name="name" class="input-field" required></div>
+                <div><label class="block text-sm font-bold mb-1">Telefon</label><input type="tel" name="phone" class="input-field" required></div>
+                <div><label class="block text-sm font-bold mb-1">E-posta</label><input type="email" name="email" class="input-field" required></div>
+                <div><label class="block text-sm font-bold mb-1">Şifre</label><input type="password" name="password" class="input-field" required></div>
+                <button type="submit" class="submit-btn w-full bg-primary-orange text-white py-3 rounded-xl font-bold hover:bg-orange-600 transition">
+                    <span id="c_buttonText">Müşteri Olarak Üye Ol</span>
+                    <div id="c_loadingSpinner" class="hidden ml-2 inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                </button>
+            </form>
+        </div>
+
+        <div id="seller-form" class="form-section bg-white rounded-2xl shadow-xl p-8 border border-stone-100">
+            <h2 class="text-2xl font-bold text-center mb-6">Satıcı (Ev Sahibi) Kaydı</h2>
+            <p id="s_uyari" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center mb-4"></p>
+            <form id="seller-register-form" class="space-y-4" enctype="multipart/form-data">
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-stone-600 mb-1">Profil Fotoğrafı</label>
+                    <div id="profilKutusu" class="relative border-2 border-dashed border-stone-300 rounded-xl p-4 text-center bg-stone-50 cursor-pointer hover:border-primary-orange transition">
+                        <input type="file" name="profil_foto" id="profil_input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                        <div class="pointer-events-none">
+                            <i class="fas fa-camera text-stone-400 text-xl mb-1"></i>
+                            <p id="profil_metin" class="text-xs text-stone-500">Tıklayın veya fotoğrafı buraya sürükleyin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-stone-600 mb-1">Hijyen Sertifikası</label>
+                    <div id="sertifikaKutusu" class="relative border-2 border-dashed border-stone-300 rounded-xl p-4 text-center bg-stone-50 cursor-pointer hover:border-primary-orange transition">
+                        <input type="file" name="sertifika_dosya" id="sertifika_input" accept=".pdf,image/*" class="absolute inset-0 opacity-0 cursor-pointer" required>
+                        <div class="pointer-events-none">
+                            <i class="fas fa-file-contract text-stone-400 text-xl mb-1"></i>
+                            <p id="sertifika_metin" class="text-xs text-stone-500">Sertifika yüklemek zorunludur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="block text-sm font-bold mb-1">Ad Soyad</label><input type="text" name="name" class="input-field" required></div>
+                    <div><label class="block text-sm font-bold mb-1">Telefon</label><input type="tel" name="phone" class="input-field" required></div>
+                </div>
+                <div><label class="block text-sm font-bold mb-1">İl/İlçe</label><input type="text" name="city_district" class="input-field" placeholder="Ankara/Çankaya" required></div>
+                <div><label class="block text-sm font-bold mb-1">Açık Adres</label><textarea name="address" class="input-field h-20" required></textarea></div>
+                <div><label class="block text-sm font-bold mb-1">E-posta</label><input type="email" name="email" class="input-field" required></div>
+                <div><label class="block text-sm font-bold mb-1">Şifre</label><input type="password" name="password" class="input-field" required></div>
+                
+                <button type="submit" class="submit-btn w-full bg-primary-orange text-white py-3 rounded-xl font-bold hover:bg-orange-600 transition">
+                    <span id="s_buttonText">Satıcı Olarak Üye Ol</span>
+                    <div id="s_loadingSpinner" class="hidden ml-2 inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="success-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-white p-8 rounded-2xl max-w-sm w-full text-center shadow-2xl scale-90 transition-transform duration-300">
+        <div class="text-6xl mb-4 text-green-500"><i class="fas fa-check-circle"></i></div>
+        <h3 class="text-2xl font-bold mb-2">Başarılı!</h3>
+        <p id="modal-message" class="text-stone-600 mb-6">Kaydınız oluşturuldu.</p>
+        <button id="modal-button" class="w-full py-3 bg-primary-orange text-white rounded-xl font-bold hover:bg-orange-600 transition" onclick="window.location.href='/giris'">Hadi Başlayalım</button>
+    </div>
+</div>
+
+<script src="/js/kayit.js"></script>
+</body>
+</html>

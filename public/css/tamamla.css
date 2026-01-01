@@ -1,0 +1,42 @@
+
+        body {
+            background-color: #F7EDE7;
+            font-family: Arial, sans-serif;
+        }
+
+        .baslik-serif {
+            font-family: "Playfair Display", serif;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .siparis-kutu {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+
+        .onay-ikon {
+            font-size: 70px;
+            color: #28a745;
+        }
+
+        .buton-ana {
+            background-color: #F4A51C;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 18px;
+            color: white;
+            text-decoration: none;
+            display: inline-block; 
+            transition: all 0.3s ease;
+        }
+
+          .buton-ana:hover {
+            background-color: #d98f12;
+            color: white;
+        }
+        

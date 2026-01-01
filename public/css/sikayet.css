@@ -1,0 +1,63 @@
+/* Genel Sayfa Ayarları */
+body {
+    background-color: #f7f5ef; 
+    font-family: 'Georgia', serif; 
+    color: #333; 
+    margin: 0;
+    padding: 20px;
+}
+
+#sikayet-bolumu-konteyner {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.form-kapsayici {
+    width: 100%;
+    max-width: 700px; 
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2), 
+                0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Giriş Alanları (Input) Stilleri */
+.ana-girdi-stili {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    font-family: 'Arial', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.ana-girdi-stili:focus {
+    border-color: #ff9933; 
+    outline: none;
+    box-shadow: 0 0 0 1px rgba(255, 153, 51, 0.5);
+}
+
+/* Buton Tasarımları */
+.home-taste-buton {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.turuncu-buton {
+    background-color: #ff9933; 
+    color: white;
+}
+
+.turuncu-buton:hover {
+    background-color: #e68a2e; 
+}

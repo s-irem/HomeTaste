@@ -1,0 +1,28 @@
+<div id="sikayet-bolumu-konteyner">
+    <div class="form-kapsayici">
+        <h2 style="text-align: center; color: #ff8c00;">Şifre Yenileme</h2>
+        <p style="text-align: center; font-size: 0.9em; margin-bottom: 25px;">
+            Lütfen kayıtlı bilgilerinizi girerek yeni şifrenizi belirleyin.
+        </p>
+
+        <% if (status === 'error') { %>
+            <div style="background:#f8d7da; color:#721c24; padding:10px; border-radius:4px; margin-bottom:15px;">
+                ❌ Bilgiler eşleşmedi! Lütfen e-posta ve telefonunuzu kontrol edin.
+            </div>
+        <% } %>
+
+        <form action="/sifre-guncelle" method="POST">
+            <input type="email" name="email" placeholder="E-posta Adresiniz" required class="ana-girdi-stili">
+            <input type="text" name="telefon" placeholder="Sistemde Kayıtlı Telefonunuz" required class="ana-girdi-stili">
+            <input type="password" name="yeniSifre" placeholder="Yeni Şifreniz" required class="ana-girdi-stili">
+            
+            <button type="submit" class="home-taste-buton turuncu-buton" style="width: 100%; padding: 15px; border:none; cursor:pointer;">
+                Şifremi Güncelle
+            </button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/giris" style="color: #666; text-decoration: none;">← Giriş Sayfasına Dön</a>
+        </div>
+    </div>
+</div>

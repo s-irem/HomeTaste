@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeTaste – Ev Yemekleri</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="/img/Minimalistlogodesi.png" alt="HomeTaste Logo" style="height: 30px;">
+            <span class="ms-2 fs-4 fw-bold" style="color: var(--primary-orange);">HomeTaste</span>
+        </a>
+<div class="d-flex me-auto ms-5">
+    <a href="/" class="nav-link text-dark me-3 fw-semibold">Ana Sayfa</a>
+    <a href="/siparis" class="nav-link text-dark me-3 fw-semibold">Ev Yemekleri Keşfet</a>
+    <a href="/nasil-calisir" class="nav-link text-dark me-3 fw-semibold">Nasıl Çalışır?</a>
+</div>
+
+<div class="d-flex align-items-center">
+    <a href="/sikayet" class="btn btn-outline-secondary me-2 btn-sm">
+        Sorun Bildir
+    </a>
+
+    <button class="btn btn-secondary me-2 btn-sm" id="lang-select-btn">
+        Dil Seçimi
+    </button>
+
+    <a href="/giris" class="btn btn-primary-custom me-2 btn-sm">
+        Giriş Yap
+    </a>
+    <a href="/kayit" class="btn btn-outline-primary-custom btn-sm">
+        Kaydol
+    </a>
+</div>
+
+</nav>
+<header class="text-center py-5" style="padding-top: 100px !important; background-color: var(--secondary-beige);">
+    <div class="container py-5">
+        <h1 class="display-3 fw-bold" style="color: var(--text-dark);">
+            <span id="dynamic-title">“Sofraları birleştiren ev lezzetleri.”</span>
+        </h1>
+        <p class="lead mb-4">Evde pişen, sevgiyle paylaşılan lezzetler.</p>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-6 col-md-8">
+                <div class="input-group input-group-lg shadow rounded-pill p-1" style="background-color: white;">
+                    <input type="text" id="address-input" class="form-control border-0 bg-transparent" placeholder="Adresinizi Girin (Örn: Çarşı Mahallesi, Kırşehir)" aria-label="Adresinizi Girin">
+                    <button class="btn btn-primary-custom rounded-pill px-4" type="button" id="search-btn">
+                        <i class="bi bi-search"></i> Keşfet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section id="menu-slider" class="py-5 dark-section mt-4">
+    <div class="container">
+        <h2 class="text-center mb-5 text-white fw-bold">🔥 Günün Menüsü ve İndirimler</h2>
+        
+        <div id="dynamicImageAlbum" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner" id="carousel-items-container">
+                <div class="carousel-item active">
+                   <img src="/img/GununMenusuManti.png" class="d-block w-100 rounded" alt="Günün Menüsü 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/Kombe3.png" class="d-block w-100 rounded" alt="Günün Menüsü 2">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#dynamicImageAlbum" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Önceki</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#dynamicImageAlbum" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Sonraki</span>
+            </button>
+        </div>
+    </div>
+</section>
+<section id="map-section" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold" style="color: var(--primary-orange);">🍽️ Yakınımdaki Ev Yemekleri</h2>
+        <div id="map-placeholder" style="height: 400px; background-color: #eeeeee; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center;">
+            <p class="lead">Konuma yakın ev yemekleri bu alanda görüntülenecektir (JavaScript ve API gereklidir).</p>
+        </div>
+    </div>
+</section>
+
+<footer class="py-5 dark-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold" style="color: var(--primary-orange);">Vizyon ve Misyonumuz</h5>
+                <p class="text-white-50 small mb-2">
+                    **Vizyon:** Ev yapımı lezzeti dijitalleştiren ve toplulukları sofrada birleştiren global bir platform olmak.
+                </p>
+                <p class="text-white-50 small mb-2">
+                    **Misyon:** Sağlıklı, uygun fiyatlı ev yemeklerini ulaşılabilir kılarken, evden üretim yapanlara güvenilir bir gelir kapısı açmak.
+                </p>
+                <p class="text-white-50 small">
+                    **Amaç:** Kullanıcı ve üreticileri yerel lezzetler etrafında bir araya getirmek.
+                </p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold" style="color: var(--primary-orange);">HomeTaste Vizyon</h5>
+                <p>Topluluğumuzu bir araya getiren, ev yapımı lezzetleri herkesin ulaşabileceği bir platform yaratmak.</p>
+                <input type="email" class="form-control mt-3" placeholder="E-posta Adresi">
+                <button class="btn btn-primary-custom mt-2">Gönder</button>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold">Sosyal Medya</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50 text-decoration-none">Instagram</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">X (Twitter)</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Facebook</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold">Bize Ulaşın</h5>
+                <p class="text-white-50">musterihizmetleri@hometaste.com</p>
+                <small class="text-white-50">© 2025 HomeTaste Ev Yemekleri</small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/script.js"></script>
+</body>
+</html>
