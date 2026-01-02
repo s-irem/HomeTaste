@@ -28,7 +28,7 @@ const Yemek = require('./models/Yemek');
 const fs = require("fs"); 
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const sikayetRoutes = require("./routes/sikayetRoutes");
 const authRoutes = require("./routes/authRoutes");
