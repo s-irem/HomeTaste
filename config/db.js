@@ -19,14 +19,19 @@
 //         aktifBaglanti.release();
 //     }
 // });
-const mysql = require('mysql2');
-
 const { Sequelize } = require('sequelize');
 
-const sequelize = new Sequelize('hometaste', 'root', 'root', {
-    host: '127.0.0.1',
+const sequelize = new Sequelize('defaultdb', 'avnadmin', 'AVNS_IQrL8FkbfB6FSspW8CH', {
+    host: 'mysql-27409e35-hometaste.g.aivencloud.com',
+    port: 23064, 
     dialect: 'mysql',
-    logging: false 
+    logging: false,
+    dialectOptions: {
+        ssl: {
+           require: true,
+            rejectUnauthorized: false
+        }
+    }
 });
 
 module.exports = sequelize;
