@@ -21,9 +21,9 @@
 // });
 const { Sequelize } = require('sequelize');
 
-const sequelize = new Sequelize('defaultdb', 'avnadmin', 'AVNS_IQrL8FkbfB6FSspW8CH', {
-    host: 'mysql-27409e35-hometaste.g.aivencloud.com',
-    port: 23064, 
+const sequelize = new Sequelize('test', '26cBJDLW4jaUcJW.root', 'uLI8VVTuttWMecZh', {
+    host: 'gateway01.eu-central-1.prod.aws.tidbcloud.com',
+    port: 4000, 
     dialect: 'mysql',
     logging: false,
     dialectOptions: {
