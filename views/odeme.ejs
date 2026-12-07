@@ -17,7 +17,7 @@
                 <h2 class="text-2xl font-black text-stone-800 mb-6 border-b pb-4">Ödeme Bilgileri</h2>
 
                 <!-- Form action /odeme olarak değiştirildi -->
-                <form action="/odeme" method="POST">
+                <form id="odemeForm" action="/odeme" method="POST">
                     <fieldset class="mb-8 p-6 border border-orange-200 rounded-xl bg-orange-50/20">
                         <legend class="font-bold text-primary-orange px-2 bg-white text-sm">Zamanlama</legend>
                         <div class="space-y-2">
@@ -127,6 +127,9 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+<!-- SİBER GÜVENLİK QR KOD MODALI -->
 <div id="qrModal" class="fixed inset-0 bg-stone-900/70 backdrop-blur-sm hidden items-center justify-center z-50">
     <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 text-center shadow-2xl border border-stone-200">
         <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-3 font-black text-xl">
@@ -136,9 +139,59 @@
         <p class="text-sm text-stone-600 mb-4">
             Siparişinizi tamamlamak ve son adımı görüntülemek için QR kodu telefonunuzla okutun.
         </p>
+        
+        <!-- QR Kodun Çizileceği Alan -->
+        <div id="qrcode" class="flex justify-center my-4 p-4 bg-stone-50 rounded-xl border border-stone-200"></div>
+        
+        <p class="text-xs text-stone-500 italic mb-5">
+            Tarama sonrası açılan ekrandaki yönergeleri takip edin.
+        </p>
+
+        <button id="closeModalBtn" type="button" class="w-full bg-stone-800 hover:bg-stone-900 text-white font-bold py-3 rounded-xl transition">
+            Pencereyi Kapat
+        </button>
     </div>
 </div>
-
 <script src="/js/odeme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const odemeForm = document.getElementById("odemeForm");
+        const qrModal = document.getElementById("qrModal");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const qrContainer = document.getElementById("qrcode");
+const flagYoutubeUrl = "https://www.youtube.com/watch?v=VIDEO_ID_BURAYA";
+
+        let isQrGenerated = false;
+
+        odemeForm.addEventListener("submit", function (e) {
+            // Sayfanın /odeme adresine POST atıp yenilenmesini engeller
+            e.preventDefault();
+
+            // Modalı ekranda göster
+            qrModal.classList.remove("hidden");
+            qrModal.classList.add("flex");
+
+            // QR kodu sadece ilk tıklamada çiz
+            if (!isQrGenerated) {
+                new QRCode(qrContainer, {
+                    text: flagYoutubeUrl,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#1c1917",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                isQrGenerated = true;
+            }
+        });
+
+        // Kapat butonuna basınca pencereyi gizle
+        closeModalBtn.addEventListener("click", function () {
+            qrModal.classList.add("hidden");
+            qrModal.classList.remove("flex");
+        });
+    });
+</script>
 </body>
 </html>
